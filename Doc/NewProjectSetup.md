@@ -298,6 +298,7 @@ Assets/Settings/Build Profiles/DouYin Profile.asset
 - 替换 `Assets/GameAssets` 下预制体、图集、音频等
 - 需要合并多图为 Multiple Sprite PNG 时使用工程内 AtlasBuilder（`Assets/Editor/MyTools/AtlasBuilder/`，ContextMenu `BuildAtlas`；输出在 Editor 目录，与 YooAsset 收集的 `GameAssets/Atlas` UI 图集无关）
 - 新增音频、图片或图集资源后，执行 `VastStarryRiver/资源处理` 对应菜单批量设置导入参数
+- 三维模型只把 `.fbx` 和贴图放进 `Assets/GameAssets/Model/<模型名>/`。整理后的目录是 `FBX/<模型名>.fbx`、`Textures/`、`Materials/<模型名>.mat`，材质在整理时生成，不放进 `GameAssets/Materials`。可加载预制体放在 `Assets/GameAssets/Prefabs/Model/<模型名>/`，是独立预制体，地址为 `Prefabs_{文件名}`。模型贴图保留 mipmap，最大边 1024，法线贴图设为 Normal map，压缩格式保持自动。不要对这些贴图执行 `VastStarryRiver/资源处理/设置图片和图集`
 - TMP 表情由 `Assets/ToolPackage/TextMesh Pro/Resources/Sprite Assets/emoji.asset` 提供（TMP Settings 默认表情图集），与 AtlasBuilder 无关
 
 ### 6.3 首包资源与启动内容

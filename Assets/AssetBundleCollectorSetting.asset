@@ -80,19 +80,6 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
-    - GroupName: Materials
-      GroupDesc: 
-      AssetTags: 
-      ActiveRuleName: EnableGroup
-      Collectors:
-      - CollectPath: Assets/GameAssets/Materials
-        CollectorGUID: 601f64e0b109eeb40abf765f0ef95e67
-        CollectorType: 0
-        AddressRuleName: AddressByGroupAndFileName
-        PackRuleName: PackGroup
-        FilterRuleName: CollectAll
-        AssetTags: 
-        UserData: 
     - GroupName: Png
       GroupDesc: 
       AssetTags: 
@@ -106,6 +93,32 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
+    - GroupName: Model
+      GroupDesc: 
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/GameAssets/Model
+        CollectorGUID: 8c76f77a64cdc884b98fa99d16df8399
+        CollectorType: 2
+        AddressRuleName: AddressByGroupAndFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
+    - GroupName: Materials
+      GroupDesc: 
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/GameAssets/Materials
+        CollectorGUID: 601f64e0b109eeb40abf765f0ef95e67
+        CollectorType: 0
+        AddressRuleName: AddressByGroupAndFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
     - GroupName: Prefabs
       GroupDesc: 
       AssetTags: 
@@ -113,6 +126,14 @@ MonoBehaviour:
       Collectors:
       - CollectPath: Assets/GameAssets/Prefabs/UI
         CollectorGUID: 0fbeddb10eb1e2142b4b901305ea9482
+        CollectorType: 0
+        AddressRuleName: AddressByGroupAndFileName
+        PackRuleName: PackCollector
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
+      - CollectPath: Assets/GameAssets/Prefabs/Model
+        CollectorGUID: 7ee9686390f1a054dbb254c3af31a9aa
         CollectorType: 0
         AddressRuleName: AddressByGroupAndFileName
         PackRuleName: PackCollector

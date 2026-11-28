@@ -401,7 +401,8 @@ Assets/AssetBundleCollectorSetting.asset
 | Audios | `GameAssets/Audios` | Depend | 无独立地址 | PackGroup |
 | Materials | `GameAssets/Materials` | Main | Group + FileName | PackGroup |
 | Png | `GameAssets/Png` | Depend | 无独立地址 | PackGroup |
-| Prefabs | `GameAssets/Prefabs/UI` | Main | Group + FileName | PackCollector |
+| Model | `GameAssets/Model` | Depend | 无独立地址 | PackGroup |
+| Prefabs | `GameAssets/Prefabs/UI`、`GameAssets/Prefabs/Model`（两个收集器） | Main | Group + FileName | PackCollector |
 | Scenes | `GameAssets/Scenes` | Main | Group + FileName | PackGroup |
 | Config | `GameAssets/Config` | Main | Group + FileName | PackGroup |
 | DLL | `GameAssets/DLL` | Main | Folder + FileName | PackGroup |
@@ -413,10 +414,13 @@ Assets/AssetBundleCollectorSetting.asset
 | 主页面 Prefab | `Prefabs_MainPanel` |
 | 提示弹窗 | `Prefabs_TipsPanel` |
 | 飘字面板 | `Prefabs_FloatTextPanel` |
+| 模型预制体 | `Prefabs_Cart` |
 | 灰度材质 | `Materials_GrayscaleMaterial` |
 | 遮罩灰度材质 | `Materials_UIMaskGrayscaleMaterial` |
 | 配置表 bytes | `Config_{表名}`（如 `Config_Player`） |
 | 热更新 DLL | `MiniGame_HotUpdate.dll` |
+
+`GameAssets/Model` 为 Depend，整组一个包，无独立地址。模型预制体放在 `GameAssets/Prefabs/Model`，地址为 `Prefabs_{文件名}`。模型材质放在模型目录内，不放进 `GameAssets/Materials`。模型贴图保留 mipmap，法线贴图使用 Normal map，不走「设置图片和图集」。
 
 图集为 Depend 模式，仅作 Prefab 依赖进包，无独立地址。业务脚本声明 `public SpriteAtlas` 并在 Inspector 挂载，按名 `GetSprite` 后直接赋值。单张图片声明 `public Sprite` 挂载，直接赋值。动画挂载到 Animation 组件，代码 `animation.Play("animName")`。`VastStarryRiver/资源处理/设置图片和图集` 菜单批量设置导入参数：图集压缩并关可读，Atlas 源图与 Png 散图统一最佳模式（强制 Sprite、关可读、关 mipmap、压缩）。
 
